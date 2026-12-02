@@ -1,6 +1,6 @@
 # Design: a game engine that helps Claude make better models and animations
 
-Status: draft, waiting for approval.
+Status: approved by the owner on 2026-12-01.
 
 ## Intent and why
 Art and animation are the biggest problems in the owner's games made with Claude.
