@@ -5,7 +5,8 @@ Status: draft, waiting for approval.
 ## Intent and why
 Art and animation are the biggest problems in the owner's games made with Claude.
 The engine should help Claude build better ones while asking very little of the owner.
-It serves all current and future games, starting with a biking game built in Claude Code.
+It is meant to serve current and future games, starting with a biking game built in Godot with Claude Code.
+Browser games would need their own layer later.
 
 ## Goals
 - Claude builds models and animations from reusable parts.
@@ -23,8 +24,10 @@ It serves all current and future games, starting with a biking game built in Cla
 - Copying another game's code, assets, characters, names, logos, or level layouts.
 
 ## Constraints
-- Browser games in JavaScript.
-- The cloud chat used to write this has no Three.js and no package installs.
+- The biking game is built in Godot (owner believes so; confirm by finding `project.godot`).
+- So the engine is a Godot toolkit (an addon with GDScript tools), not a separate engine.
+- Rendering checks run where Godot is installed, using Claude Code. Headless mode does not render images.
+- Browser games are out of scope for this first version.
 
 ## Approaches considered
 - A. Model builder with self-review. Least owner effort; limited to stylized shapes. **Chosen by the owner.**
@@ -46,8 +49,8 @@ A bike and rider: wheels spin with speed, pedals turn, feet stay on pedals,
 the rider leans into turns. Done when the owner approves it in the biking game.
 
 ## Assumptions (Claude's calls, correct if wrong)
-- The biking game is 3D and uses, or can use, Three.js. Check its code before planning.
+- The biking game is 3D. Check its Godot version and code before planning.
 - Birds and 2D fighters come after the bike.
 
 ## Left to the builder
-File layout, model description format, how the biking game imports the engine, test tooling.
+File layout, model description format, how the addon is installed into a game, test tooling.
