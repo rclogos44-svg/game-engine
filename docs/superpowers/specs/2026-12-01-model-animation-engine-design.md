@@ -24,7 +24,8 @@ Browser games would need their own layer later.
 - Copying another game's code, assets, characters, names, logos, or level layouts.
 
 ## Constraints
-- The biking game is built in Godot (owner believes so; confirm by finding `project.godot`).
+- The biking game is 3D, runs on Godot 4.4.1 and is exported to the web, so models must stay light.
+- Blender has made some of its 3D models.
 - So the engine is a Godot toolkit (an addon with GDScript tools), not a separate engine.
 - Rendering checks run where Godot is installed, using Claude Code. Headless mode does not render images.
 - Browser games are out of scope for this first version.
@@ -35,7 +36,8 @@ Browser games would need their own layer later.
 - C. AI art generator service. More detail; account, key and possible cost; harder to animate.
 
 ## Parts
-1. **Model builder:** shapes, materials, outlines, symmetry and named attachment points.
+1. **Model builder:** reusable Blender Python scripts for shapes, materials, symmetry and named
+   attachment points, exported as glTF into Godot (Claude's proposal; check Blender is available).
 2. **Skeletons and motions:** joints, keyframes, easing, blending, loops.
 3. **Photo booth:** a script that renders a model from several angles and an animation as a frame sheet.
 4. **Check-and-fix loop:** automated checks (floating parts, feet or hands leaving contact points,
@@ -49,7 +51,8 @@ A bike and rider: wheels spin with speed, pedals turn, feet stay on pedals,
 the rider leans into turns. Done when the owner approves it in the biking game.
 
 ## Assumptions (Claude's calls, correct if wrong)
-- The biking game is 3D. Check its Godot version and code before planning.
+- Check how the bike and rider are currently built and animated before planning.
+- The game appears to include slopestyle riding, so trick animations are a likely next step.
 - Birds and 2D fighters come after the bike.
 
 ## Left to the builder
