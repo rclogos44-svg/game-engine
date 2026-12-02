@@ -1,0 +1,53 @@
+# Design: a game engine that helps Claude make better models and animations
+
+Status: draft, waiting for approval.
+
+## Intent and why
+Art and animation are the biggest problems in the owner's games made with Claude.
+The engine should help Claude build better ones while asking very little of the owner.
+It serves all current and future games, starting with a biking game built in Claude Code.
+
+## Goals
+- Claude builds models and animations from reusable parts.
+- Claude looks at its own results and fixes problems before showing them.
+- The owner only describes what they want, then approves or rejects.
+- Claude can study other games and apply what works in an original way.
+
+## Non-goals
+- A Unity-style visual editor.
+- Highly detailed or realistic art.
+- Fixing terrain generation in the first version.
+
+## Anti-goals
+- The owner having to draw, model, or hunt down asset files.
+- Copying another game's code, assets, characters, names, logos, or level layouts.
+
+## Constraints
+- Browser games in JavaScript.
+- The cloud chat used to write this has no Three.js and no package installs.
+
+## Approaches considered
+- A. Model builder with self-review. Least owner effort; limited to stylized shapes. **Chosen by the owner.**
+- B. Free art packs. Better looks sooner; owner downloads and uploads files; limited selection.
+- C. AI art generator service. More detail; account, key and possible cost; harder to animate.
+
+## Parts
+1. **Model builder:** shapes, materials, outlines, symmetry and named attachment points.
+2. **Skeletons and motions:** joints, keyframes, easing, blending, loops.
+3. **Photo booth:** a script that renders a model from several angles and an animation as a frame sheet.
+4. **Check-and-fix loop:** automated checks (floating parts, feet or hands leaving contact points,
+   jumps at loop ends) plus a written visual checklist Claude applies to the images.
+5. **Game study notes:** one file per studied game recording sources, what makes it feel good
+   (pacing, camera, controls, feedback, style principles), and how our version differs.
+6. **Guide file:** CLAUDE.md explaining how to use the engine from any game.
+
+## First proof
+A bike and rider: wheels spin with speed, pedals turn, feet stay on pedals,
+the rider leans into turns. Done when the owner approves it in the biking game.
+
+## Assumptions (Claude's calls, correct if wrong)
+- The biking game is 3D and uses, or can use, Three.js. Check its code before planning.
+- Birds and 2D fighters come after the bike.
+
+## Left to the builder
+File layout, model description format, how the biking game imports the engine, test tooling.
